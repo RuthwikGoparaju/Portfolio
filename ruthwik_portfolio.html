@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruthwik Goparaju — Biomedical Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Syne+Mono&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:      #07090f;
+    --bg2:     #0d1120;
+    --bg3:     #111827;
+    --border:  rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text:    #e8eaf0;
+    --muted:   #7a8299;
+    --dim:     #3d4560;
+    --gold:    #c9a84c;
+    --gold2:   #e8c97a;
+    --gold-bg: rgba(201,168,76,0.07);
+    --gold-bd: rgba(201,168,76,0.2);
+    --teal:    #2dd4bf;
+    --teal-bg: rgba(45,212,191,0.07);
+    --display: 'Syne', sans-serif;
+    --mono:    'Syne Mono', monospace;
+    --serif:   'Lora', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--display);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── GRID TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(7,9,15,0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 5rem;
+    padding-bottom: 4rem;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.1s forwards;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-name {
+    font-size: clamp(52px, 9vw, 100px);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.25s forwards;
+  }
+
+  .hero-name .accent { color: var(--gold); }
+  .hero-name .italic { font-family: var(--serif); font-weight: 400; font-style: italic; }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+  }
+
+  .hero-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.55s forwards;
+  }
+
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    padding: 10px 16px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .contact-btn:hover {
+    background: var(--gold-bg);
+    border-color: var(--gold-bd);
+    color: var(--gold2);
+  }
+
+  .contact-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 3rem;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--dim);
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: fadeIn 1s 1.2s both;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    width: 1px;
+    height: 48px;
+    background: var(--dim);
+    animation: growDown 1.5s 1.4s infinite ease-in-out;
+  }
+
+  @keyframes growDown { 0%,100%{height:32px;opacity:.3} 50%{height:56px;opacity:1} }
+
+  /* ── SECTION ── */
+  section {
+    padding: 6rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .sec-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  .sec-title {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .sec-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin-left: auto;
+    max-width: 200px;
+  }
+
+  /* ── ABOUT / OBJECTIVE ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .about-text strong { color: var(--text); font-style: normal; font-family: var(--display); font-weight: 600; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+
+  .stat-block {
+    background: var(--bg);
+    padding: 1.75rem;
+  }
+
+  .stat-num {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+
+  .proj-item {
+    background: var(--bg);
+    padding: 2rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .proj-item:hover { background: var(--bg2); }
+
+  .proj-idx {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--dim);
+    margin-bottom: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .proj-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+
+  .proj-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 600px;
+    margin-bottom: 1.25rem;
+  }
+
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .proj-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    padding: 3px 9px;
+  }
+
+  .proj-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+    border-radius: 2px;
+    white-space: nowrap;
+    height: fit-content;
+  }
+
+  .badge-ongoing { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-bd); }
+  .badge-done    { background: var(--teal-bg); color: var(--teal); border: 1px solid rgba(45,212,191,0.2); }
+
+  /* ── SKILLS ── */
+  .skills-wrap {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .skill-col { background: var(--bg); padding: 2rem 1.75rem; }
+
+  .skill-cat {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .skill-item {
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    transition: color 0.15s;
+  }
+
+  .skill-item:hover { color: var(--text); }
+
+  .skill-item::before {
+    content: '';
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+
+  .edu-item {
+    background: var(--bg);
+    padding: 1.75rem 2.5rem;
+    display: grid;
+    grid-template-columns: 110px 1fr auto;
+    gap: 2rem;
+    align-items: center;
+    transition: background 0.2s;
+  }
+
+  .edu-item:hover { background: var(--bg2); }
+
+  .edu-year {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--dim);
+    letter-spacing: 0.06em;
+  }
+
+  .edu-deg { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .edu-inst { font-size: 13px; color: var(--muted); }
+
+  .edu-pill {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    background: var(--gold-bg);
+    border: 1px solid var(--gold-bd);
+    border-radius: 2px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .cert-card {
+    background: var(--bg);
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    text-decoration: none;
+    transition: background 0.2s;
+    group: true;
+  }
+
+  .cert-card:hover { background: var(--bg2); }
+
+  .cert-icon-wrap {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--gold-bd);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--gold);
+    font-size: 18px;
+    background: var(--gold-bg);
+  }
+
+  .cert-body { flex: 1; }
+  .cert-name { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .cert-issuer { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
+
+  .cert-arrow {
+    color: var(--dim);
+    font-size: 18px;
+    transition: color 0.2s, transform 0.2s;
+    margin-top: 2px;
+  }
+
+  .cert-card:hover .cert-arrow { color: var(--gold); transform: translate(3px, -3px); }
+
+  /* ── INTERESTS ── */
+  .interests-flow { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .int-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border: 1px solid var(--border2);
+    border-radius: 3px;
+    padding: 8px 16px;
+    transition: all 0.2s;
+  }
+
+  .int-tag:hover {
+    color: var(--gold2);
+    border-color: var(--gold-bd);
+    background: var(--gold-bg);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-name {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-note {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    main { padding: 0 1.5rem; }
+    .hero-name { font-size: 48px; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .skills-wrap { grid-template-columns: repeat(2, 1fr); }
+    .cert-grid { grid-template-columns: 1fr; }
+    .edu-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .proj-item { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">RG.dev</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certs</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Biomedical Engineer &amp; Embedded Systems</div>
+    <h1 class="hero-name">
+      Ruthwik<br>
+      <span class="accent italic">Goparaju</span>
+    </h1>
+    <p class="hero-desc">
+      Building at the intersection of embedded hardware, biomedical signal processing, and AI — crafting real-world assistive and healthcare solutions from Hyderabad, India.
+    </p>
+    <div class="hero-contacts">
+      <a class="contact-btn" href="tel:+916302770595">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.1 2.18 2 2 0 012.08 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.1 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +91 63027 70595
+      </a>
+      <a class="contact-btn" href="mailto:goparajuruthwik@gmail.com">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        goparajuruthwik@gmail.com
+      </a>
+      <a class="contact-btn" href="https://linkedin.com/in/ruthwik-goparaju" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a class="contact-btn" href="#">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Hyderabad, India
+      </a>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-header reveal">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">About</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="about-grid reveal">
+      <p class="about-text">
+        Biomedical Engineering student with <strong>hands-on experience</strong> in embedded systems and assistive technology, seeking opportunities to contribute to <strong>real-world healthcare</strong> and device-based solutions.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-block">
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Projects Built</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">2027</div>
+          <div class="stat-label">Graduating</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Certifications</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">ESP32</div>
+          <div class="stat-label">Core Hardware</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-header reveal">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Projects</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="projects-list reveal">
+
+      <div class="proj-item">
+        <div>
+          <div class="proj-idx">01 / 04</div>
+          <div class="proj-title">EOG Based Mobile Control</div>
+          <p class="proj-desc">Developing an ESP32-based assistive system that converts eye movement (EOG) signals into mobile control commands. Focused on signal acquisition, sensor interfacing, and real-time embedded processing to improve accessibility for physically challenged individuals.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">ESP32</span>
+            <span class="proj-tag">EOG Signals</span>
+            <span class="proj-tag">Embedded C</span>
+            <span class="proj-tag">Real-time Processing</span>
+            <span class="proj-tag">Assistive Technology</span>
+          </div>
+        </div>
+        <span class="proj-badge badge-ongoing">● Ongoing</span>
+      </div>
+
+      <div class="proj-item">
+        <div>
+          <div class="proj-idx">02 / 04</div>
+          <div class="proj-title">Smart Health Monitoring System</div>
+          <p class="proj-desc">Designed a prototype healthcare monitoring system using Arduino and biomedical sensors to monitor physiological parameters including heart rate and body temperature, with real-time sensor interfacing and data monitoring.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Arduino</span>
+            <span class="proj-tag">Biomedical Sensors</span>
+            <span class="proj-tag">IoT</span>
+            <span class="proj-tag">Healthcare Monitoring</span>
+          </div>
+        </div>
+        <span class="proj-badge badge-done">✓ Complete</span>
+      </div>
+
+      <div class="proj-item">
+        <div>
+          <div class="proj-idx">03 / 04</div>
+          <div class="proj-title">Anti-Sleep Alert System for Drivers</div>
+          <p class="proj-desc">Developed an embedded driver safety system using ESP32 and sensor-based monitoring to detect drowsiness in real time. Implements buzzer-based warning mechanisms for immediate alerts, improving road safety through continuous embedded processing.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">ESP32</span>
+            <span class="proj-tag">Driver Safety</span>
+            <span class="proj-tag">Drowsiness Detection</span>
+            <span class="proj-tag">Embedded Systems</span>
+          </div>
+        </div>
+        <span class="proj-badge badge-done">✓ Complete</span>
+      </div>
+
+      <div class="proj-item">
+        <div>
+          <div class="proj-idx">04 / 04</div>
+          <div class="proj-title">Bank Safety Alarm — PIR Sensor</div>
+          <p class="proj-desc">Built a motion detection and security alert system using a PIR sensor and ESP32 with real-time intrusion detection, buzzer-based alerts, and mobile notification integration for remote monitoring of secure premises.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">PIR Sensor</span>
+            <span class="proj-tag">ESP32</span>
+            <span class="proj-tag">IoT</span>
+            <span class="proj-tag">Security Systems</span>
+          </div>
+        </div>
+        <span class="proj-badge badge-done">✓ Complete</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-header reveal">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Skills</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="skills-wrap reveal">
+      <div class="skill-col">
+        <div class="skill-cat">Programming</div>
+        <div class="skill-list">
+          <span class="skill-item">C</span>
+          <span class="skill-item">Embedded C</span>
+          <span class="skill-item">Python (Basic)</span>
+        </div>
+      </div>
+      <div class="skill-col">
+        <div class="skill-cat">Hardware</div>
+        <div class="skill-list">
+          <span class="skill-item">ESP32</span>
+          <span class="skill-item">Arduino</span>
+          <span class="skill-item">Circuit Design</span>
+          <span class="skill-item">Sensor Integration</span>
+          <span class="skill-item">Basic Electronics</span>
+        </div>
+      </div>
+      <div class="skill-col">
+        <div class="skill-cat">Software Tools</div>
+        <div class="skill-list">
+          <span class="skill-item">MATLAB</span>
+          <span class="skill-item">Proteus</span>
+          <span class="skill-item">Keil uVision</span>
+          <span class="skill-item">SolidWorks</span>
+        </div>
+      </div>
+      <div class="skill-col">
+        <div class="skill-cat">AI & Productivity</div>
+        <div class="skill-list">
+          <span class="skill-item">Prompt Engineering</span>
+          <span class="skill-item">ChatGPT / Claude</span>
+          <span class="skill-item">MS Word</span>
+          <span class="skill-item">Excel</span>
+          <span class="skill-item">PowerPoint</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sec-header reveal">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Education</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="edu-list reveal">
+      <div class="edu-item">
+        <span class="edu-year">2023 – 2027</span>
+        <div>
+          <div class="edu-deg">B.E. Biomedical Engineering</div>
+          <div class="edu-inst">University College of Engineering, Osmania University</div>
+        </div>
+        <span class="edu-pill">Pursuing</span>
+      </div>
+      <div class="edu-item">
+        <span class="edu-year">2021 – 2023</span>
+        <div>
+          <div class="edu-deg">Intermediate</div>
+          <div class="edu-inst">Indrani Junior College</div>
+        </div>
+        <span class="edu-pill">Completed</span>
+      </div>
+      <div class="edu-item">
+        <span class="edu-year">2021</span>
+        <div>
+          <div class="edu-deg">SSC</div>
+          <div class="edu-inst">Sri Chaitanya High School</div>
+        </div>
+        <span class="edu-pill">Completed</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="sec-header reveal">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Certifications</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="cert-grid reveal">
+      <a class="cert-card" href="https://drive.google.com/file/d/1UUetQjj0MWQIdVqgAXShv48SN9-3D-7Q/view?usp=drive_link" target="_blank">
+        <div class="cert-icon-wrap">&#x1F916;</div>
+        <div class="cert-body">
+          <div class="cert-name">GenAI Job Simulation</div>
+          <div class="cert-issuer">BCG X</div>
+        </div>
+        <span class="cert-arrow">&#x2197;</span>
+      </a>
+      <a class="cert-card" href="https://drive.google.com/file/d/1UUetQjj0MWQIdVqgAXShv48SN9-3D-7Q/view?usp=drive_link" target="_blank">
+        <div class="cert-icon-wrap">&#x1F4F6;</div>
+        <div class="cert-body">
+          <div class="cert-name">IoT Certification Program</div>
+          <div class="cert-issuer">Verified Certificate</div>
+        </div>
+        <span class="cert-arrow">&#x2197;</span>
+      </a>
+      <a class="cert-card" href="https://drive.google.com/file/d/13fwkDYPDJy5LgVaDqpLTTFRIdhNNPmop/view?usp=drive_link" target="_blank">
+        <div class="cert-icon-wrap">&#x1F9EA;</div>
+        <div class="cert-body">
+          <div class="cert-name">Hands-on Biomaterials Workshop</div>
+          <div class="cert-issuer">Workshop Certification</div>
+        </div>
+        <span class="cert-arrow">&#x2197;</span>
+      </a>
+      <a class="cert-card" href="https://drive.google.com/file/d/1UoiT-2_u0A9soUp9mwsJt1qqMcB8E4-8/view?usp=drive_link" target="_blank">
+        <div class="cert-icon-wrap">&#x1F465;</div>
+        <div class="cert-body">
+          <div class="cert-name">IEEE SSC 2024 Volunteer</div>
+          <div class="cert-issuer">IEEE</div>
+        </div>
+        <span class="cert-arrow">&#x2197;</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section id="interests">
+    <div class="sec-header reveal">
+      <span class="sec-num">06</span>
+      <h2 class="sec-title">Areas of Interest</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="interests-flow reveal">
+      <span class="int-tag">Embedded Systems</span>
+      <span class="int-tag">Assistive Technology</span>
+      <span class="int-tag">Biomedical Signal Processing</span>
+      <span class="int-tag">IoT Healthcare</span>
+      <span class="int-tag">Medical Device Development</span>
+      <span class="int-tag">AI in Healthcare</span>
+      <span class="int-tag">Prompt Engineering</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="footer-name">RUTHWIK GOPARAJU &mdash; 2025</span>
+  <span class="footer-note">Biomedical Engineer · Hyderabad, India</span>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
